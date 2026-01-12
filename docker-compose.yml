@@ -1,0 +1,27 @@
+services:
+  barracuda-sim:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: barracuda-sim
+    image: barracuda-sim:latest
+    privileged: true
+    tty: true
+    network_mode: host
+    ipc: host
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    user: ros
+    environment:
+      - DISPLAY
+      - NVIDIA_DRIVER_CAPABILITIES=all
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    
